@@ -54,7 +54,7 @@ const auditPartners: AuditPartner[] = [
 
 export const VyperSecurityAduit: FC<ComponentProps<'section'>> = () => {
   return (
-    <section className="relative overflow-hidden border-border border-t py-20 md:py-28">
+    <section className="relative overflow-hidden border-t border-border py-20 md:py-28">
       <MaxWidthWrapper className="relative">
         <div className="pointer-events-none absolute -top-10 left-0 -z-10 opacity-30 md:opacity-50">
           <Image
@@ -73,13 +73,13 @@ export const VyperSecurityAduit: FC<ComponentProps<'section'>> = () => {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="font-medium text-muted-foreground text-xs uppercase tracking-[0.18em]">
+          <p className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
             Security Audits
           </p>
-          <h2 className="mt-3 font-bold text-3xl tracking-tighter md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tighter md:text-4xl">
             由顶级安全团队持续审计
           </h2>
-          <p className="mt-4 text-base text-muted-foreground leading-relaxed md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
             Vyper 代码库与生态项目持续接受外部审计，公开结果可追踪、可复核。
           </p>
         </motion.div>
@@ -91,7 +91,7 @@ export const VyperSecurityAduit: FC<ComponentProps<'section'>> = () => {
               href={partner.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group block rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               <motion.article
                 initial={{ opacity: 0, y: 22 }}
@@ -118,8 +118,8 @@ export const VyperSecurityAduit: FC<ComponentProps<'section'>> = () => {
                     </div>
                   </div>
 
-                  <h3 className="mt-6 font-semibold text-base tracking-tight">{partner.name}</h3>
-                  <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+                  <h3 className="mt-6 text-base font-semibold tracking-tight">{partner.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {partner.description}
                   </p>
                 </div>
@@ -136,14 +136,14 @@ export const VyperSecurityAduit: FC<ComponentProps<'section'>> = () => {
           className="mt-5 rounded-xl border border-border bg-card p-5"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               查看 Vyper 官方审计仓库，获取历史报告与公开结论。
             </p>
             <Link
               href="https://github.com/vyperlang/audits"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-lg border border-border px-4 py-2 font-medium text-sm transition-colors hover:bg-accent"
+              className="inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
             >
               浏览审计仓库
             </Link>

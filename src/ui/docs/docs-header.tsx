@@ -18,7 +18,7 @@ const DocsBrand = memo(function DocsBrand() {
   return (
     <Link href="/" className="flex -translate-y-1 items-center gap-2">
       <VyperLogo className="size-5" />
-      <h2 className="mt-1 -ml-1.5 font-bold font-mono text-2xl text-[#9f4cf2] tracking-tight">
+      <h2 className="mt-1 -ml-1.5 font-mono text-2xl font-bold tracking-tight text-[#9f4cf2]">
         yper
       </h2>
     </Link>
@@ -61,7 +61,7 @@ export function DocsHeader({ docs }: { docs: DocsHeaderEntry[] }) {
   }, [resolvedIndex])
 
   return (
-    <header className="sticky top-0 z-50 border-border/80 border-b bg-background/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-3 px-4 py-3 md:h-14 md:flex-row md:items-center md:gap-6 md:px-6 md:py-0">
         <div className="flex min-w-0 items-center justify-between gap-3 md:flex-1">
           <div className="flex min-w-0 items-center gap-3">
@@ -77,7 +77,7 @@ export function DocsHeader({ docs }: { docs: DocsHeaderEntry[] }) {
                   animate="center"
                   exit="exit"
                   transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="truncate text-muted-foreground text-sm"
+                  className="truncate text-sm text-muted-foreground"
                 >
                   {currentDoc.title}
                 </motion.p>

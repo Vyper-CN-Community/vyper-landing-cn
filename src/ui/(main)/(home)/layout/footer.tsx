@@ -77,18 +77,18 @@ const footerLinks: FooterSection[] = [
 
 export const Footer: FC = () => {
   return (
-    <footer className="border-border border-t">
+    <footer className="border-t border-border">
       <MaxWidthWrapper className="py-12 md:py-16">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div className="sm:col-span-2 lg:col-span-1">
-            <span className="font-bold text-lg tracking-tight">Vyper</span>
-            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+            <span className="text-lg font-bold tracking-tight">Vyper</span>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               面向 EVM 的 Pythonic 智能合约语言
             </p>
           </div>
           {footerLinks.map(section => (
             <div key={section.title}>
-              <h4 className="mb-3 font-medium text-sm">{section.title}</h4>
+              <h4 className="mb-3 text-sm font-medium">{section.title}</h4>
               <ul className="flex flex-col gap-2">
                 {section.links.map(link => (
                   <li key={link.name}>
@@ -96,7 +96,7 @@ export const Footer: FC = () => {
                       <div className="group relative w-fit">
                         <button
                           type="button"
-                          className="cursor-default text-muted-foreground text-sm transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
+                          className="cursor-default text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
                           aria-label={`${link.name}二维码`}
                         >
                           {link.name}
@@ -115,7 +115,7 @@ export const Footer: FC = () => {
                         href={link.href ?? '#'}
                         target={link.external ? '_blank' : '_self'}
                         rel={link.external ? 'noopener noreferrer' : undefined}
-                        className="text-muted-foreground text-sm transition-colors hover:text-foreground"
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
                         {link.name}
                       </Link>
@@ -126,8 +126,8 @@ export const Footer: FC = () => {
             </div>
           ))}
         </div>
-        <div className="mt-12 border-border border-t pt-6">
-          <p className="text-muted-foreground text-xs">
+        <div className="mt-12 border-t border-border pt-6">
+          <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Vyper. MIT License.
           </p>
         </div>

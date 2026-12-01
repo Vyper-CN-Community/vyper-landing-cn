@@ -88,7 +88,7 @@ export function DocsSidebar({
         <nav className="flex flex-col gap-8">
           {sections.map(section => (
             <div key={section.title} className="flex flex-col gap-3">
-              <p className="px-3 font-semibold text-foreground/80 text-sm uppercase tracking-[0.18em]">
+              <p className="px-3 text-sm font-semibold tracking-[0.18em] text-foreground/80 uppercase">
                 {section.title}
               </p>
               <div className="flex flex-col gap-1">

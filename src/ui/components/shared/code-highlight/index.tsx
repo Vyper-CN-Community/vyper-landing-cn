@@ -100,8 +100,8 @@ export async function CodeHighlight({
       )}
     >
       {showToolbar ? (
-        <div className="flex items-center justify-between gap-3 border-border/80 border-b px-4 py-2.5">
-          <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.18em]">
+        <div className="flex items-center justify-between gap-3 border-b border-border/80 px-4 py-2.5">
+          <p className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
             {lang}
           </p>
           <CopyCodeButton />

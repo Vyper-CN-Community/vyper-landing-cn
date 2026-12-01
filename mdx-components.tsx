@@ -9,7 +9,7 @@ function Lead({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
   return (
     <div
       className={cn(
-        'text-lg text-muted-foreground leading-8 [&_p]:text-lg [&_p]:text-muted-foreground [&_p]:leading-8',
+        'text-lg leading-8 text-muted-foreground [&_p]:text-lg [&_p]:leading-8 [&_p]:text-muted-foreground',
         className,
       )}
       {...props}
@@ -28,8 +28,8 @@ function Callout({
 }) {
   return (
     <div className={cn('rounded-2xl border border-border/80 bg-card/70 p-5', className)}>
-      <p className="font-medium text-sm">{title}</p>
-      <div className="mt-3 text-muted-foreground text-sm leading-7">{children}</div>
+      <p className="text-sm font-medium">{title}</p>
+      <div className="mt-3 text-sm leading-7 text-muted-foreground">{children}</div>
     </div>
   )
 }
@@ -59,10 +59,10 @@ function DocCard({
       className="not-prose rounded-2xl border border-border/80 bg-card/60 p-5 transition-colors hover:bg-accent/70"
     >
       {eyebrow ? (
-        <p className="text-muted-foreground text-xs uppercase tracking-[0.18em]">{eyebrow}</p>
+        <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">{eyebrow}</p>
       ) : null}
-      <p className="mt-2 font-medium text-base tracking-tight">{title}</p>
-      <p className="mt-2 text-muted-foreground text-sm leading-6">{description}</p>
+      <p className="mt-2 text-base font-medium tracking-tight">{title}</p>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
     </Link>
   )
 }
@@ -140,14 +140,14 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h1: ({ className, ...props }) => (
       <h1
-        className={cn('scroll-mt-24 font-semibold text-3xl tracking-tight sm:text-4xl', className)}
+        className={cn('scroll-mt-24 text-3xl font-semibold tracking-tight sm:text-4xl', className)}
         {...props}
       />
     ),
     h2: ({ className, ...props }) => (
       <h2
         className={cn(
-          'mt-12 scroll-mt-24 border-border/70 border-t pt-8 font-semibold text-2xl tracking-tight',
+          'mt-12 scroll-mt-24 border-t border-border/70 pt-8 text-2xl font-semibold tracking-tight',
           className,
         )}
         {...props}
@@ -155,12 +155,12 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     h3: ({ className, ...props }) => (
       <h3
-        className={cn('mt-8 scroll-mt-24 font-medium text-xl tracking-tight', className)}
+        className={cn('mt-8 scroll-mt-24 text-xl font-medium tracking-tight', className)}
         {...props}
       />
     ),
     h4: ({ className, ...props }) => (
-      <h4 className={cn('mt-6 font-medium text-lg tracking-tight', className)} {...props} />
+      <h4 className={cn('mt-6 text-lg font-medium tracking-tight', className)} {...props} />
     ),
     p: ({ className, ...props }) => (
       <p className={cn('text-base leading-8', className)} {...props} />
@@ -209,10 +209,10 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <thead className={cn('bg-muted/60', className)} {...props} />
     ),
     tr: ({ className, ...props }) => (
-      <tr className={cn('border-border/70 border-b', className)} {...props} />
+      <tr className={cn('border-b border-border/70', className)} {...props} />
     ),
     th: ({ className, ...props }) => (
-      <th className={cn('px-4 py-3 font-medium text-foreground text-sm', className)} {...props} />
+      <th className={cn('px-4 py-3 text-sm font-medium text-foreground', className)} {...props} />
     ),
     td: ({ className, ...props }) => (
       <td className={cn('px-4 py-3 align-top text-muted-foreground', className)} {...props} />

@@ -1,5 +1,4 @@
 import type { SetStateAction, WritableAtom } from 'jotai'
-import type { SyncStorage } from 'jotai/vanilla/utils/atomWithStorage'
 import type { ZodType } from 'zod'
 import { atom, createStore } from 'jotai'
 import { atomWithStorage as jotaiAtomWithStorage, RESET } from 'jotai/utils'
@@ -34,9 +33,9 @@ export function atomWithStorage<Value, DefaultValue extends Value>(
   key: string,
   schema: ZodType<Value, unknown>,
   defaultValue: DefaultValue,
-  storage?: SyncStorage<unknown>,
+  storage?: Parameters<typeof jotaiAtomWithStorage<unknown>>[2],
 ): WritableAtom<Value, [SetStateActionWithReset<Value>], void> {
-  const baseAtom = jotaiAtomWithStorage(key, null, storage)
+  const baseAtom = jotaiAtomWithStorage<unknown>(key, null, storage)
   return atomWithSchema(baseAtom, schema, defaultValue)
 }
 

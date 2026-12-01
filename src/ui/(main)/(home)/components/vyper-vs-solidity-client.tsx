@@ -36,21 +36,21 @@ export const VyperVsSolidityClient: FC<{
 
         <div className="relative">
           <div className="mb-4 text-center">
-            <h2 className="font-bold text-3xl tracking-tighter md:text-4xl">探索 Vyper 优势</h2>
+            <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">探索 Vyper 优势</h2>
             <p className="mt-3 text-base text-muted-foreground md:text-lg">
               对比 Vyper 与 Solidity，了解简洁设计如何转化为更安全、更高效的代码。
             </p>
           </div>
 
           <div className="mt-12 flex flex-col gap-8 lg:flex-row lg:gap-12">
-            <div className="flex flex-row gap-1 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] lg:w-72 lg:shrink-0 lg:flex-col lg:pb-0 [&::-webkit-scrollbar]:hidden">
+            <div className="flex [scrollbar-width:none] flex-row gap-1 overflow-x-auto pb-2 [-ms-overflow-style:none] lg:w-72 lg:shrink-0 lg:flex-col lg:pb-0 [&::-webkit-scrollbar]:hidden">
               {items.map((item, index) => (
                 <button
                   key={item.title}
                   type="button"
                   onClick={() => setActiveIndex(index)}
                   className={cn(
-                    'relative shrink-0 whitespace-nowrap rounded-lg px-4 py-3 text-left text-sm transition-colors',
+                    'relative shrink-0 rounded-lg px-4 py-3 text-left text-sm whitespace-nowrap transition-colors',
                     index === activeIndex
                       ? 'font-medium text-foreground'
                       : 'text-muted-foreground hover:text-foreground',
@@ -78,19 +78,19 @@ export const VyperVsSolidityClient: FC<{
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25, ease: 'easeInOut' }}
                 >
-                  <p className="mb-6 text-muted-foreground text-sm leading-relaxed">
+                  <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
                     {activeItem.description}
                   </p>
 
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="min-w-0">
-                      <div className="mb-2 font-medium text-muted-foreground text-xs uppercase tracking-wider">
+                      <div className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
                         Vyper
                       </div>
                       {activeItem.vyperCode}
                     </div>
                     <div className="min-w-0">
-                      <div className="mb-2 font-medium text-muted-foreground text-xs uppercase tracking-wider">
+                      <div className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
                         Solidity
                       </div>
                       {activeItem.solidityCode}

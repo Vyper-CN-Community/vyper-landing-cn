@@ -9,7 +9,7 @@ function SkeletonBar({ className }: { className: string }) {
 export default function DocsLoading() {
   return (
     <div className="mx-auto w-full max-w-[1600px] px-4 md:grid md:grid-cols-[240px_minmax(0,1fr)_220px] md:gap-6 md:px-6 xl:grid-cols-[280px_minmax(0,1fr)_240px] xl:gap-8">
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] self-start border-border/80 border-r pr-6 md:block">
+      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] self-start border-r border-border/80 pr-6 md:block">
         <div className="flex h-full flex-col gap-6 overflow-hidden py-6">
           {sidebarSkeletonItems.map(item => (
             <SkeletonBar key={item} className={item % 5 === 0 ? 'h-4 w-20' : 'h-10 w-full'} />
@@ -19,7 +19,7 @@ export default function DocsLoading() {
 
       <main className="min-w-0 py-6 md:py-10">
         <article className="mx-auto flex w-full max-w-3xl flex-col gap-10">
-          <header className="flex flex-col gap-5 border-border/80 border-b pb-8">
+          <header className="flex flex-col gap-5 border-b border-border/80 pb-8">
             <div className="flex items-center gap-3">
               <SkeletonBar className="h-3 w-24" />
               <SkeletonBar className="size-1 rounded-full" />
@@ -45,7 +45,7 @@ export default function DocsLoading() {
         </article>
       </main>
 
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] self-start border-border/80 border-l pl-6 md:block">
+      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] self-start border-l border-border/80 pl-6 md:block">
         <div className="flex flex-col gap-4 py-6">
           <SkeletonBar className="h-4 w-20" />
           {tocSkeletonItems.map(item => (

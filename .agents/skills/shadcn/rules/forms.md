@@ -16,7 +16,7 @@
 Always use `FieldGroup` + `Field` — never raw `div` with `space-y-*`:
 
 ```tsx
-<FieldGroup>
+;<FieldGroup>
   <Field>
     <FieldLabel htmlFor="email">Email</FieldLabel>
     <Input id="email" type="email" />
@@ -51,7 +51,7 @@ Never use raw `Input` or `Textarea` inside an `InputGroup`.
 **Incorrect:**
 
 ```tsx
-<InputGroup>
+;<InputGroup>
   <Input placeholder="Search..." />
 </InputGroup>
 ```
@@ -59,9 +59,9 @@ Never use raw `Input` or `Textarea` inside an `InputGroup`.
 **Correct:**
 
 ```tsx
-import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
+import { InputGroup, InputGroupInput } from '@/components/ui/input-group'
 
-<InputGroup>
+;<InputGroup>
   <InputGroupInput placeholder="Search..." />
 </InputGroup>
 ```
@@ -75,7 +75,7 @@ Never place a `Button` directly inside or adjacent to an `Input` with custom pos
 **Incorrect:**
 
 ```tsx
-<div className="relative">
+;<div className="relative">
   <Input placeholder="Search..." className="pr-10" />
   <Button className="absolute right-0 top-0" size="icon">
     <SearchIcon />
@@ -86,9 +86,9 @@ Never place a `Button` directly inside or adjacent to an `Input` with custom pos
 **Correct:**
 
 ```tsx
-import { InputGroup, InputGroupInput, InputGroupAddon } from "@/components/ui/input-group"
+import { InputGroup, InputGroupInput, InputGroupAddon } from '@/components/ui/input-group'
 
-<InputGroup>
+;<InputGroup>
   <InputGroupInput placeholder="Search..." />
   <InputGroupAddon>
     <Button size="icon">
@@ -125,9 +125,9 @@ const [selected, setSelected] = useState("daily")
 **Correct:**
 
 ```tsx
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
-<ToggleGroup spacing={2}>
+;<ToggleGroup spacing={2}>
   <ToggleGroupItem value="daily">Daily</ToggleGroupItem>
   <ToggleGroupItem value="weekly">Weekly</ToggleGroupItem>
   <ToggleGroupItem value="monthly">Monthly</ToggleGroupItem>
@@ -137,7 +137,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 Combine with `Field` for labelled toggle groups:
 
 ```tsx
-<Field orientation="horizontal">
+;<Field orientation="horizontal">
   <FieldTitle id="theme-label">Theme</FieldTitle>
   <ToggleGroup aria-labelledby="theme-label" spacing={2}>
     <ToggleGroupItem value="light">Light</ToggleGroupItem>
@@ -156,13 +156,15 @@ Combine with `Field` for labelled toggle groups:
 Use `FieldSet` + `FieldLegend` for related checkboxes, radios, or switches — not `div` with a heading:
 
 ```tsx
-<FieldSet>
+;<FieldSet>
   <FieldLegend variant="label">Preferences</FieldLegend>
   <FieldDescription>Select all that apply.</FieldDescription>
   <FieldGroup className="gap-3">
     <Field orientation="horizontal">
       <Checkbox id="dark" />
-      <FieldLabel htmlFor="dark" className="font-normal">Dark mode</FieldLabel>
+      <FieldLabel htmlFor="dark" className="font-normal">
+        Dark mode
+      </FieldLabel>
     </Field>
   </FieldGroup>
 </FieldSet>

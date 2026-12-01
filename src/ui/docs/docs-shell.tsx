@@ -33,44 +33,44 @@ export function DocsShell({ doc, Content }: { doc: DocManifest; Content: DocCont
         <DocsSidebar
           currentHref={doc.href}
           sections={docsSidebarSections}
-          className="border-border/80 border-r pr-6"
+          className="border-r border-border/80 pr-6"
         />
       </aside>
 
       <main className="min-w-0 py-6 md:py-10">
         <DocsMobileSidebar currentHref={doc.href} />
         <article className="mx-auto flex w-full max-w-3xl flex-col gap-10">
-          <header className="flex flex-col gap-5 border-border/80 border-b pb-8">
-            <div className="flex items-center gap-3 text-muted-foreground text-xs uppercase tracking-[0.2em]">
+          <header className="flex flex-col gap-5 border-b border-border/80 pb-8">
+            <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-muted-foreground uppercase">
               <span>{doc.group}</span>
               <span className="h-1 w-1 rounded-full bg-border" />
               <span>Vyper 中文文档</span>
             </div>
             <div className="flex flex-col gap-3">
-              <h1 className="max-w-3xl text-balance font-semibold text-3xl tracking-tight sm:text-4xl">
+              <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                 {doc.title}
               </h1>
-              <p className="max-w-2xl text-lg text-muted-foreground leading-8">{doc.description}</p>
+              <p className="max-w-2xl text-lg leading-8 text-muted-foreground">{doc.description}</p>
             </div>
           </header>
 
-          <div className="min-w-0 [&_h2]:mt-12 [&_h2]:mb-5 [&_h2]:scroll-mt-24 [&_h2]:border-border/70 [&_h2]:border-t [&_h2]:pt-8 [&_h2]:font-semibold [&_h2]:text-2xl [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:mb-4 [&_h3]:scroll-mt-24 [&_h3]:font-medium [&_h3]:text-xl [&_h3]:tracking-tight [&_h4]:mt-6 [&_h4]:mb-3 [&_h4]:scroll-mt-24 [&_h4]:font-medium [&_h4]:text-lg [&_h4]:tracking-tight">
+          <div className="min-w-0 [&_h2]:mt-12 [&_h2]:mb-5 [&_h2]:scroll-mt-24 [&_h2]:border-t [&_h2]:border-border/70 [&_h2]:pt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:mb-4 [&_h3]:scroll-mt-24 [&_h3]:text-xl [&_h3]:font-medium [&_h3]:tracking-tight [&_h4]:mt-6 [&_h4]:mb-3 [&_h4]:scroll-mt-24 [&_h4]:text-lg [&_h4]:font-medium [&_h4]:tracking-tight">
             <Content />
           </div>
 
-          <div className="flex justify-end border-border/80 border-t pt-6">
+          <div className="flex justify-end border-t border-border/80 pt-6">
             <a
               href={editHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg text-muted-foreground text-sm transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-2 rounded-lg text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <GitHubIcon className="size-4" />
               <span>在 GitHub 上编辑此页</span>
             </a>
           </div>
 
-          <footer className="grid gap-3 border-border/80 border-t pt-8 md:grid-cols-2">
+          <footer className="grid gap-3 border-t border-border/80 pt-8 md:grid-cols-2">
             <PagerCard
               direction="上一页"
               doc={previous}
@@ -86,13 +86,13 @@ export function DocsShell({ doc, Content }: { doc: DocManifest; Content: DocCont
 
           {doc.toc.length > 0 ? (
             <div className="rounded-2xl border border-border/80 bg-card/60 p-5 md:hidden">
-              <p className="font-medium text-sm">本页目录</p>
+              <p className="text-sm font-medium">本页目录</p>
               <nav className="mt-4 flex flex-col gap-2">
                 {doc.toc.map(item => (
                   <Link
                     key={item.id}
                     href={`#${item.id}`}
-                    className="rounded-md px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground"
+                    className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     {item.label}
                   </Link>
@@ -104,7 +104,7 @@ export function DocsShell({ doc, Content }: { doc: DocManifest; Content: DocCont
       </main>
 
       <aside className={cn('hidden md:block', shellTopOffset)}>
-        <div className="docs-scrollbar h-full overflow-y-auto border-border/80 border-l pl-6">
+        <div className="docs-scrollbar h-full overflow-y-auto border-l border-border/80 pl-6">
           <DocsTableOfContents items={doc.toc} />
         </div>
       </aside>
@@ -126,7 +126,7 @@ function DocsMobileSidebar({ currentHref }: { currentHref: string }) {
             <div className="flex flex-col gap-6 pb-1">
               {docsNavigation.map(section => (
                 <div key={section.title} className="flex flex-col gap-2">
-                  <p className="font-semibold text-foreground/80 text-sm uppercase tracking-[0.18em]">
+                  <p className="text-sm font-semibold tracking-[0.18em] text-foreground/80 uppercase">
                     {section.title}
                   </p>
                   <div className="flex flex-col gap-1">
@@ -169,10 +169,10 @@ function PagerCard({
 }) {
   const content = doc ? (
     <>
-      <p className="text-muted-foreground text-xs uppercase tracking-[0.18em]">{direction}</p>
+      <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">{direction}</p>
       <p
         className={cn(
-          'mt-2 font-medium text-base tracking-tight',
+          'mt-2 text-base font-medium tracking-tight',
           align === 'right' ? 'text-right' : undefined,
         )}
       >
@@ -181,10 +181,10 @@ function PagerCard({
     </>
   ) : (
     <>
-      <p className="text-muted-foreground text-xs uppercase tracking-[0.18em]">{direction}</p>
+      <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">{direction}</p>
       <p
         className={cn(
-          'mt-2 font-medium text-base tracking-tight',
+          'mt-2 text-base font-medium tracking-tight',
           align === 'right' ? 'text-right' : undefined,
         )}
       >

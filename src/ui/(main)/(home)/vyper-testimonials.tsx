@@ -40,7 +40,7 @@ const testimonials: Testimonial[] = [
 
 export const VyperTestimonials: FC = () => {
   return (
-    <section className="border-border border-t py-20 md:py-28">
+    <section className="border-t border-border py-20 md:py-28">
       <MaxWidthWrapper>
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -49,7 +49,7 @@ export const VyperTestimonials: FC = () => {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mx-auto max-w-3xl text-center"
         >
-          <h2 className="mt-3 font-bold text-3xl tracking-tighter md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tighter md:text-4xl">
             社区如何评价 Vyper
           </h2>
         </motion.div>
@@ -84,12 +84,12 @@ export const VyperTestimonials: FC = () => {
               />
 
               <div className="relative">
-                <p className="font-medium text-sm leading-relaxed">
+                <p className="text-sm leading-relaxed font-medium">
                   <span className="block text-foreground">{`"${item.quoteEn}"`}</span>
                   <span className="mt-3 block text-muted-foreground">{`“${item.quoteZh}”`}</span>
                 </p>
 
-                <div className="mt-6 border-border border-t pt-4">
+                <div className="mt-6 border-t border-border pt-4">
                   <Link
                     href={item.profileUrl}
                     target="_blank"
@@ -105,8 +105,8 @@ export const VyperTestimonials: FC = () => {
                       className="h-10 w-10 rounded-full border border-border object-cover"
                     />
                     <span>
-                      <span className="block font-medium text-sm">{item.name}</span>
-                      <span className="mt-1 block text-muted-foreground text-xs">{item.title}</span>
+                      <span className="block text-sm font-medium">{item.name}</span>
+                      <span className="mt-1 block text-xs text-muted-foreground">{item.title}</span>
                     </span>
                   </Link>
                 </div>

@@ -363,11 +363,11 @@ export function DocsSearch() {
             loadSearchEntries()
             setIsOpen(true)
           }}
-          className="inline-flex min-w-24 items-center justify-center gap-2 rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-[#9f4cf2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9f4cf2]/30 sm:min-w-0 sm:px-2.5 sm:py-1.5"
+          className="inline-flex min-w-24 items-center justify-center gap-2 rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-[#9f4cf2] focus-visible:ring-2 focus-visible:ring-[#9f4cf2]/30 focus-visible:outline-none sm:min-w-0 sm:px-2.5 sm:py-1.5"
         >
           <Search className="size-4" />
-          <span className="font-medium text-sm">搜索</span>
-          <span className="hidden text-[11px] uppercase tracking-[0.12em] sm:inline-flex">
+          <span className="text-sm font-medium">搜索</span>
+          <span className="hidden text-[11px] tracking-[0.12em] uppercase sm:inline-flex">
             {shortcutLabel}
           </span>
         </button>
@@ -382,7 +382,7 @@ export function DocsSearch() {
         loop
         shouldFilter={false}
       >
-        <div className="flex items-center gap-3 border-border border-b px-3 sm:px-4">
+        <div className="flex items-center gap-3 border-b border-border px-3 sm:px-4">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <CommandInput
             ref={dialogInputRef}
@@ -414,7 +414,7 @@ export function DocsSearch() {
                       )}
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="truncate font-medium text-sm sm:text-sm">
+                          <span className="truncate text-sm font-medium sm:text-sm">
                             {renderHighlightedText(entry.title, highlightMatchers)}
                           </span>
                           {entry.section ? (
@@ -423,7 +423,7 @@ export function DocsSearch() {
                             </span>
                           ) : null}
                         </div>
-                        <p className="mt-1 line-clamp-2 text-muted-foreground text-xs leading-5 sm:leading-5">
+                        <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground sm:leading-5">
                           {renderHighlightedText(
                             buildSnippet(entry.content, deferredQuery, entry.description),
                             highlightMatchers,
@@ -440,7 +440,7 @@ export function DocsSearch() {
           )}
         </CommandList>
 
-        <div className="flex items-center justify-between gap-3 border-border border-t px-3 py-2 text-[11px] text-muted-foreground sm:px-4">
+        <div className="flex items-center justify-between gap-3 border-t border-border px-3 py-2 text-[11px] text-muted-foreground sm:px-4">
           <span>
             {normalizedTerms.length === 0 ? '浏览全部文档' : `共 ${results.length} 条结果`}
           </span>

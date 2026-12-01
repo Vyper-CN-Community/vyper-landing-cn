@@ -21,13 +21,13 @@ export const HeroSection: FC<ComponentProps<'div'>> = () => {
           />
         </div>
         <FadeIn>
-          <div className="mb-6 inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-muted-foreground text-xs">
+          <div className="mb-6 inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
             Pythonic Smart Contract Language for EVM
           </div>
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <h1 className="max-w-4xl text-center font-bold text-3xl leading-[1.15] tracking-tighter sm:text-4xl md:text-6xl lg:text-7xl">
+          <h1 className="max-w-4xl text-center text-3xl leading-[1.15] font-bold tracking-tighter sm:text-4xl md:text-6xl lg:text-7xl">
             <span>用 Vyper 构建</span>
             <br />
             <span className="text-muted-foreground">安全可靠的智能合约</span>
@@ -35,7 +35,7 @@ export const HeroSection: FC<ComponentProps<'div'>> = () => {
         </FadeIn>
 
         <FadeIn delay={0.2}>
-          <p className="mt-6 max-w-2xl text-center text-base text-muted-foreground leading-relaxed md:text-lg">
+          <p className="mt-6 max-w-2xl text-center text-base leading-relaxed text-muted-foreground md:text-lg">
             Vyper 是面向 EVM 的智能合约语言，专注于安全性、简洁性和可审计性。
             <br className="hidden sm:block" />像 Python 一样简单，像堡垒一样安全。
           </p>
@@ -104,8 +104,8 @@ export const HeroSection: FC<ComponentProps<'div'>> = () => {
 const FeatureCard: FC<{ title: string; description: string }> = ({ title, description }) => {
   return (
     <div className="bg-background p-6 md:p-8">
-      <h3 className="mb-2 font-semibold text-sm tracking-tight">{title}</h3>
-      <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+      <h3 className="mb-2 text-sm font-semibold tracking-tight">{title}</h3>
+      <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
     </div>
   )
 }

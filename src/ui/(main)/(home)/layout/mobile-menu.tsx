@@ -36,7 +36,7 @@ export const MobileMenu: FC = () => {
               key={route.href}
               href={route.href}
               target={route.external ? '_blank' : '_self'}
-              className="flex items-center rounded-md px-4 py-3 font-medium text-base text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="flex items-center rounded-md px-4 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               onClick={() => setOpen(false)}
             >
               {route.name}

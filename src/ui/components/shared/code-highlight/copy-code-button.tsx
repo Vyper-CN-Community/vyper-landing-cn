@@ -52,7 +52,7 @@ export function CopyCodeButton() {
       variant="ghost"
       onClick={handleCopy}
       aria-label={copied ? '代码已复制' : '复制代码'}
-      className="h-8 rounded-md px-2 font-medium text-muted-foreground text-xs hover:text-foreground"
+      className="h-8 rounded-md px-2 text-xs font-medium text-muted-foreground hover:text-foreground"
     >
       <AnimatePresence mode="wait" initial={false}>
         {copied ? (

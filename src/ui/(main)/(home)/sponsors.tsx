@@ -121,7 +121,7 @@ const sponsors: Sponsor[] = [
 
 export const Sponsors: FC<ComponentProps<'section'>> = () => {
   return (
-    <section className="relative overflow-hidden border-border border-t py-20 md:py-28">
+    <section className="relative overflow-hidden border-t border-border py-20 md:py-28">
       <MaxWidthWrapper className="relative">
         <div className="pointer-events-none absolute -top-12 right-0 -z-10 opacity-30 md:opacity-50">
           <Image
@@ -140,11 +140,11 @@ export const Sponsors: FC<ComponentProps<'section'>> = () => {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="font-medium text-muted-foreground text-xs uppercase tracking-[0.18em]">
+          <p className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
             Sponsors
           </p>
-          <h2 className="mt-3 font-bold text-3xl tracking-tighter md:text-4xl">感谢生态赞助伙伴</h2>
-          <p className="mt-4 text-base text-muted-foreground leading-relaxed md:text-lg">
+          <h2 className="mt-3 text-3xl font-bold tracking-tighter md:text-4xl">感谢生态赞助伙伴</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
             Vyper 由多个协议与公共产品组织支持，共同推动安全、开源的智能合约基础设施。
           </p>
         </motion.div>
@@ -159,7 +159,7 @@ export const Sponsors: FC<ComponentProps<'section'>> = () => {
                 href={sponsor.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group block rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 <motion.article
                   initial={{ opacity: 0, y: 20 }}
@@ -212,15 +212,15 @@ export const Sponsors: FC<ComponentProps<'section'>> = () => {
                           />
                         </div>
                       </div>
-                      <h3 className="font-semibold text-base tracking-tight">{sponsor.name}</h3>
+                      <h3 className="text-base font-semibold tracking-tight">{sponsor.name}</h3>
                     </div>
 
-                    <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                       {sponsor.description}
                     </p>
 
                     {isGcc && (
-                      <p className="mt-4 border-border border-t pt-3 font-medium text-foreground text-xs leading-relaxed">
+                      <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed font-medium text-foreground">
                         特别感谢 GCC 赞助 Vyper 中文社区
                       </p>
                     )}

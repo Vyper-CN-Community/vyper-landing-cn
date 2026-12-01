@@ -178,7 +178,7 @@ export function DocsTableOfContents({ items }: { items: TocItem[] }) {
 
   return (
     <div className="flex flex-col gap-4 py-6">
-      <p className="font-medium text-sm">本页目录</p>
+      <p className="text-sm font-medium">本页目录</p>
       <nav className="flex flex-col gap-1.5">
         {items.map(item => {
           const isActive = activeId === item.id

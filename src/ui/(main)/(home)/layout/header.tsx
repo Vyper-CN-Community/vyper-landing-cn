@@ -8,11 +8,11 @@ import { MobileMenu } from './mobile-menu'
 
 export const Header: FC<ComponentProps<'header'>> = () => {
   return (
-    <header className="sticky top-0 z-50 border-border/60 border-b bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <MaxWidthWrapper className="flex h-14 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <VyperLogo className="size-5" />
-          <h2 className="mt-1 -ml-1.5 font-bold font-mono text-2xl text-[#9f4cf2] tracking-tight">
+          <h2 className="mt-1 -ml-1.5 font-mono text-2xl font-bold tracking-tight text-[#9f4cf2]">
             yper
           </h2>
         </Link>
@@ -24,7 +24,7 @@ export const Header: FC<ComponentProps<'header'>> = () => {
                 key={v.href}
                 href={v.href}
                 target={v.external ? '_blank' : '_self'}
-                className="rounded-md px-3 py-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground"
+                className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {v.name}
               </Link>
