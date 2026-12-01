@@ -31,15 +31,21 @@ export const MobileMenu: FC = () => {
           <DrawerDescription className="hidden">导航菜单</DrawerDescription>
         </DrawerHeader>
         <nav className="flex flex-col gap-2 p-4">
-          {routes.map(route => (
+          {routes.map(({ name, href, external, icon: Icon }) => (
             <Link
-              key={route.href}
-              href={route.href}
-              target={route.external ? '_blank' : '_self'}
-              className="flex items-center rounded-md px-4 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              key={href}
+              href={href}
+              target={external ? '_blank' : '_self'}
+              className="flex items-center gap-0.5 rounded-md px-4 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               onClick={() => setOpen(false)}
             >
-              {route.name}
+              {name}
+              {Icon && (
+                <Icon
+                  aria-hidden="true"
+                  className="-mt-0.5 size-3 shrink-0 self-start text-orange-500"
+                />
+              )}
             </Link>
           ))}
         </nav>

@@ -1,4 +1,19 @@
-export const routes: { name: string; href: string; pattern: RegExp; external: boolean }[] = [
+import { Flame, type LucideIcon } from 'lucide-react'
+
+export const routes: {
+  name: string
+  href: string
+  pattern: RegExp
+  external: boolean
+  icon?: LucideIcon
+}[] = [
+  {
+    name: '活动',
+    href: '/events',
+    pattern: /^\/events($|\/)/,
+    external: false,
+    icon: Flame,
+  },
   {
     name: '文档',
     href: '/docs',
