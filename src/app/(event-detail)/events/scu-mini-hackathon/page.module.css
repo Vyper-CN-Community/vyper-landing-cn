@@ -45,7 +45,6 @@
 .bust,
 .laptop {
   position: absolute;
-  height: auto;
   translate: -50%;
 }
 
@@ -54,6 +53,7 @@
   inset-block-start: -3%;
   inset-inline-start: 50%;
   width: 49%;
+  aspect-ratio: 1;
   transform-origin: 50% 85%;
 }
 
@@ -62,8 +62,41 @@
   inset-block-end: 23%;
   inset-inline-start: 53.5%;
   width: 44%;
+  aspect-ratio: 3 / 2;
   filter: hue-rotate(32deg);
   transform-origin: 50% 86%;
+}
+
+.bust::after,
+.laptop::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  content: "";
+}
+
+.bust::after {
+  clip-path: polygon(
+    39% 0,
+    65% 0,
+    74% 13%,
+    75% 45%,
+    91% 49%,
+    100% 68%,
+    96% 87%,
+    75% 100%,
+    27% 100%,
+    4% 87%,
+    0 69%,
+    13% 59%,
+    35% 49%,
+    27% 39%,
+    26% 18%
+  );
+}
+
+.laptop::after {
+  clip-path: polygon(4% 10%, 58% 18%, 67% 67%, 96% 74%, 96% 80%, 42% 89%, 13% 76%);
 }
 
 .interfaceWindows::before,
@@ -110,6 +143,7 @@
   pointer-events: none;
 }
 
+.logoList,
 .posterFrame,
 .details {
   width: min(100% - var(--gutter) * 2, 87rem);
@@ -119,6 +153,11 @@
 .posterFrame {
   display: grid;
   grid-template-rows: auto 1fr;
+  pointer-events: none;
+}
+
+.posterFrame :is(a, h1, p, .agendaButton) {
+  pointer-events: auto;
 }
 
 .masthead,
@@ -143,7 +182,6 @@
 }
 
 .backLink,
-.agendaLink,
 .mapLink {
   display: inline-flex;
   min-height: 2.75rem;
@@ -201,16 +239,160 @@
   padding-inline-start: 0.8rem;
 }
 
-.agendaLink {
-  border: 1px solid #fafaf689;
-  background: #fff;
-  color: #08040e;
-  padding-inline: 0.9rem;
+.agendaButton {
+  --sk-card: #fff;
+  --sk-ink: #160b24;
+  --sk-acc: var(--vyper-purple);
+  --sk-r: 0.375rem;
+  --sk-bw: 1px;
+  --sk-btn-line: #dec6ef;
+  --sk-btn-sh: 0 3px 0 #a574cb;
 }
 
-.agendaLink:hover {
-  background: #f4f0f7;
-  color: var(--ink);
+.agendaButton:not(:defined) {
+  visibility: hidden;
+}
+
+.agendaButton::part(button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.logoStrip {
+  background: #1c0a31;
+}
+
+.logoList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 10.75rem));
+  justify-content: center;
+  gap: 0.625rem;
+  padding-block: 1rem 1.25rem;
+}
+
+.logoBadge {
+  width: min(100%, 10.75rem);
+}
+
+.logoTilt {
+  position: relative;
+  perspective: 800px;
+  pointer-events: auto;
+}
+
+.logoTilt:has(.logoButton[data-keyboard-focus]) {
+  outline: 2px solid #e3cbff;
+  outline-offset: 4px;
+}
+
+.logoTiltCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #e9d9ffa6;
+  border-block-start: 3px solid #cba7f4;
+  background: #160b24eb;
+  box-shadow: var(--tilt-shadow);
+}
+
+.logoTiltSheen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.logoButton {
+  --sk-acc: var(--vyper-purple);
+  --sk-card: transparent;
+  --sk-bw: 0px;
+  --sk-alt-line: transparent;
+  --sk-alt-sh: none;
+
+  display: block;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.logoButton:has(.scuMark) {
+  mix-blend-mode: screen;
+}
+
+.logoButton:not(:defined) {
+  visibility: hidden;
+}
+
+.logoButton::part(button) {
+  display: grid;
+  width: 100%;
+  height: 3.5rem;
+  place-items: center;
+  padding: 0.375rem 0.5rem;
+}
+
+.logoButton::part(button):focus-visible {
+  outline: none;
+}
+
+.logoImpact {
+  position: fixed;
+  z-index: 2147483001;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  translate: -50% -100%;
+  animation: logoNameHold 1.45s;
+  color: #fff8ff;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 2px 3px #7132a5;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #261438;
+  pointer-events: none;
+}
+
+.logoOrbit {
+  display: none;
+}
+
+.vyperWordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: #fafaf6;
+  font-family: var(--font-mono), monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.vyperMark {
+  width: 1.25rem;
+  height: auto;
+  margin: 0;
+}
+
+.scuMark {
+  width: min(100%, 8.75rem);
+  height: auto;
+  filter: grayscale(1) contrast(1.3) brightness(1.3);
+}
+
+.cuitMark {
+  width: 2.8rem;
+  height: auto;
+}
+
+.oxweMark {
+  width: min(100%, 10rem);
+  height: auto;
+}
+
+.cuitMark,
+.oxweMark {
+  filter: grayscale(1) invert(1);
 }
 
 .details {
@@ -287,6 +469,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .logoTiltCard {
+    transform: var(--tilt-transform);
+  }
+
+  .logoTiltSheen {
+    display: block;
+  }
+
+  .logoImpact {
+    animation-name: logoNamePop;
+  }
+
   .bust {
     animation: bustSway 10s ease-in-out infinite;
   }
@@ -350,6 +544,123 @@
   50% {
     transform: translate(2px, -2px);
     opacity: 0.48;
+  }
+}
+
+@media (width > 52rem) and (prefers-reduced-motion: no-preference) {
+  .logoStrip {
+    display: none;
+  }
+
+  .logoOrbit,
+  .sceneCanvas::before {
+    position: absolute;
+    inset-block-start: calc(46% - 11cqh);
+    inset-inline-start: 50%;
+    width: min(62%, 104cqh, 100cqw - var(--gutter) * 2 - 13rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    scale: 1 0.5;
+  }
+
+  .sceneCanvas::before {
+    z-index: 1;
+    border: 1px solid #e8d7ff6b;
+    border-radius: 50%;
+    content: "";
+  }
+
+  .logoOrbit {
+    --orbit-duration: 16s;
+
+    z-index: 1;
+    display: block;
+  }
+
+  .logoOrbit li {
+    position: absolute;
+    inset: 0;
+  }
+
+  .logoOrbit li,
+  .logoOrbit .logoBadge {
+    animation: logoOrbitTurn var(--orbit-duration) linear var(--orbit-delay) infinite;
+  }
+
+  .logoOrbit li:first-child {
+    --orbit-delay: calc(var(--orbit-duration) * -0.125);
+  }
+
+  .logoOrbit li:nth-child(2) {
+    --orbit-delay: calc(var(--orbit-duration) * -0.375);
+  }
+
+  .logoOrbit li:nth-child(3) {
+    --orbit-delay: calc(var(--orbit-duration) * -0.625);
+  }
+
+  .logoOrbit li:last-child {
+    --orbit-delay: calc(var(--orbit-duration) * -0.875);
+  }
+
+  .logoOrbit .logoBadge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    scale: 1 2;
+    animation-direction: reverse;
+  }
+
+  .logoOrbit:has(.logoTilt:hover) :is(li, .logoBadge) {
+    animation-play-state: paused;
+  }
+
+  .logoOrbit li:has(.logoButton[data-keyboard-focus]),
+  .logoOrbit .logoBadge:has(.logoButton[data-keyboard-focus]) {
+    animation: none;
+  }
+
+  .logoOrbit .logoBadge:has(.logoButton[data-keyboard-focus]) {
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+  }
+}
+
+@keyframes logoNameHold {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logoNamePop {
+  0% {
+    transform: translateY(7px) rotate(-6deg) scale(0.62);
+  }
+
+  15% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.08);
+  }
+
+  28%,
+  79% {
+    transform: rotate(-3deg);
+  }
+
+  100% {
+    transform: translateY(-6px) rotate(-3deg) scale(0.4);
+  }
+}
+
+@keyframes logoOrbitTurn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (width <= 52rem) {
+  .logoList {
+    grid-template-columns: repeat(2, minmax(0, 10.75rem));
   }
 }
 

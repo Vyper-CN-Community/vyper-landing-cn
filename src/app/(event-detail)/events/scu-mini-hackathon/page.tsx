@@ -1,11 +1,17 @@
 import type { Metadata } from 'next'
-import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { scuMiniHackathon } from '@/content/events/events'
+import { VyperLogo } from '@/ui/components/shared/vyper-logo'
+import { AgendaButton } from './agenda-button'
 import architecture from './hackathon-architecture.webp'
 import bust from './hackathon-bust.webp'
 import laptop from './hackathon-laptop.webp'
+import { LogoButton } from './logo-button'
+import oxweLogo from './logos/0xwe.webp'
+import cuitbcaLogo from './logos/cuitbca.webp'
+import scuBlockchainLogo from './logos/scu-blockchain.webp'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
@@ -22,14 +28,53 @@ const agenda = [
   { title: 'Demo 展示', description: '各组展示，嘉宾点评' },
 ]
 
+function EventLogos({ className }: { className: string }) {
+  return (
+    <ul className={className} aria-label="活动标识">
+      <li>
+        <div className={styles.logoBadge}>
+          <LogoButton name="Vyper">
+            <span className={styles.vyperWordmark} aria-hidden="true">
+              <VyperLogo className={styles.vyperMark} />
+              <span>yper</span>
+            </span>
+          </LogoButton>
+        </div>
+      </li>
+      <li>
+        <div className={styles.logoBadge}>
+          <LogoButton name="四川大学区块链协会">
+            <Image src={scuBlockchainLogo} alt="" className={styles.scuMark} sizes="144px" />
+          </LogoButton>
+        </div>
+      </li>
+      <li>
+        <div className={styles.logoBadge}>
+          <LogoButton name="成都信息工程大学区块链协会">
+            <Image src={cuitbcaLogo} alt="" className={styles.cuitMark} sizes="64px" />
+          </LogoButton>
+        </div>
+      </li>
+      <li>
+        <div className={styles.logoBadge}>
+          <LogoButton name="0xWE">
+            <Image src={oxweLogo} alt="" className={styles.oxweMark} sizes="184px" />
+          </LogoButton>
+        </div>
+      </li>
+    </ul>
+  )
+}
+
 export default function ScuMiniHackathonPage() {
   const { title, organizer, dateLabel, format, location } = scuMiniHackathon
   const titleBreak = title.lastIndexOf(' ')
 
   return (
     <div className={styles.page}>
+      <script src="/sakuga-vfx/button.js" async />
       <section className={styles.poster} aria-labelledby="hackathon-title">
-        <div className={styles.posterScene} aria-hidden="true">
+        <div className={styles.posterScene}>
           <div className={styles.sceneCanvas}>
             <Image
               src={architecture}
@@ -39,21 +84,20 @@ export default function ScuMiniHackathonPage() {
               sizes="max(100vw, 150svh)"
               preload
             />
-            <Image
-              src={bust}
-              alt=""
-              className={styles.bust}
-              sizes="max(49vw, 74svh)"
-              loading="eager"
-            />
+            <EventLogos className={styles.logoOrbit} />
+            <div className={styles.bust}>
+              <Image src={bust} alt="" fill sizes="max(49vw, 74svh)" loading="eager" />
+            </div>
             <span className={styles.interfaceWindows} />
-            <Image
-              src={laptop}
-              alt=""
-              className={styles.laptop}
-              sizes="(max-width: 42rem) 53svh, max(44vw, 66svh)"
-              loading="eager"
-            />
+            <div className={styles.laptop}>
+              <Image
+                src={laptop}
+                alt=""
+                fill
+                sizes="(max-width: 42rem) 53svh, max(44vw, 66svh)"
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
         <div className={styles.posterFrame}>
@@ -74,14 +118,15 @@ export default function ScuMiniHackathonPage() {
                 <span>{location.name}</span>
                 <span>{dateLabel}</span>
               </p>
-              <a className={styles.agendaLink} href="#agenda">
-                活动流程
-                <ArrowDown aria-hidden="true" size={16} />
-              </a>
+              <AgendaButton />
             </div>
           </div>
         </div>
       </section>
+
+      <div className={styles.logoStrip}>
+        <EventLogos className={styles.logoList} />
+      </div>
 
       <div className={styles.details}>
         <section className={styles.facts}>
