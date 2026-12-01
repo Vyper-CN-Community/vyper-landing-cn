@@ -7,6 +7,7 @@ import { EventMap } from '@/ui/components/shared/event-map'
 import { VyperLogo } from '@/ui/components/shared/vyper-logo'
 import { AgendaButton } from './agenda-button'
 import { AgendaTimeline } from './agenda-timeline'
+import { EventFooter } from './event-footer'
 import architecture from './hackathon-architecture.webp'
 import bust from './hackathon-bust.webp'
 import laptop from './hackathon-laptop.webp'
@@ -200,6 +201,8 @@ export default function ScuMiniHackathonPage() {
           </div>
         </section>
       </div>
+
+      <EventFooter />
     </div>
   )
 }

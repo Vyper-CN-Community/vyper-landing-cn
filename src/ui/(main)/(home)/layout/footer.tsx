@@ -1,8 +1,9 @@
 import type { FC } from 'react'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
+import { communityLinks } from '@/content/community-links'
 import { MaxWidthWrapper } from '@/ui/components/shared/max-width-wrapper'
-import cnVxVyper from '../assets/cn-socials/cn-vx-vyper.jpg'
+import vyperWechatQr from '@/ui/components/shared/vyper-wechat-qr.jpg'
 
 type FooterLink = {
   name: string
@@ -33,7 +34,7 @@ const footerLinks: FooterSection[] = [
     title: '社区',
     links: [
       { name: 'GitHub', href: 'https://github.com/vyperlang/vyper', external: true },
-      { name: 'Discord', href: 'https://discord.gg/6tw7PTM7C2', external: true },
+      { name: 'Discord', href: communityLinks.discord, external: true },
       { name: '贡献', href: 'https://github.com/vyperlang/vyper/issues', external: true },
     ],
   },
@@ -47,7 +48,7 @@ const footerLinks: FooterSection[] = [
       },
       {
         name: '小红书',
-        href: 'https://www.xiaohongshu.com/user/profile/5c5cb3ce000000001b035781',
+        href: communityLinks.xiaohongshu,
         external: true,
       },
       {
@@ -62,7 +63,7 @@ const footerLinks: FooterSection[] = [
       },
       {
         name: '微信公众号',
-        previewImage: cnVxVyper,
+        previewImage: vyperWechatQr,
       },
     ],
   },

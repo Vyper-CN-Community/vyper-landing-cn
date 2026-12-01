@@ -24,15 +24,17 @@ export const Header: FC<ComponentProps<'header'>> = () => {
                 key={href}
                 href={href}
                 target={external ? '_blank' : '_self'}
-                className="flex items-center gap-0.5 rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
-                {name}
-                {Icon && (
-                  <Icon
-                    aria-hidden="true"
-                    className="-mt-0.5 size-3 shrink-0 self-start text-orange-500"
-                  />
-                )}
+                <span className="relative inline-block">
+                  {name}
+                  {Icon && (
+                    <Icon
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-0.5 left-full ml-0.5 size-3 text-orange-500"
+                    />
+                  )}
+                </span>
               </Link>
             ))}
             <div className="mx-1 h-4 w-px bg-border" />
