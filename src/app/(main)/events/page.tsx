@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Clock } from 'lucide-react'
+import Link from 'next/link'
 import { events } from '@/content/events/events'
 import { EventLocation } from '@/ui/(main)/events/event-location'
 import { MaxWidthWrapper } from '@/ui/components/shared/max-width-wrapper'
@@ -24,14 +25,23 @@ export default function EventsPage() {
             />
             <p className="text-sm font-medium text-muted-foreground">{event.dateLabel}</p>
 
-            <article className="mt-3 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground sm:p-6">
+            <article className="relative mt-3 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground transition-colors hover:border-ring sm:p-6">
               <div className="flex flex-col gap-1">
-                <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{event.title}</h2>
+                <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                  <Link
+                    href={event.href}
+                    className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                  >
+                    {event.title}
+                  </Link>
+                </h2>
                 <p className="text-sm text-muted-foreground">{event.organizer}</p>
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">{event.description}</p>
               <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-4 text-sm text-muted-foreground">
-                <EventLocation {...event.location} />
+                <div className="relative z-10 inline-flex">
+                  <EventLocation {...event.location} />
+                </div>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock aria-hidden="true" className="size-4 shrink-0" />
                   {event.format}
