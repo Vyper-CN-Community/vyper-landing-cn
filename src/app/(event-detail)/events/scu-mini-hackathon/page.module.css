@@ -181,8 +181,7 @@
   font-weight: 700;
 }
 
-.backLink,
-.mapLink {
+.backLink {
   display: inline-flex;
   min-height: 2.75rem;
   width: fit-content;
@@ -192,14 +191,7 @@
   font-weight: 700;
 }
 
-.mapLink {
-  color: var(--vyper-purple-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.backLink:hover,
-.mapLink:hover {
+.backLink:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -247,10 +239,20 @@
   --sk-bw: 1px;
   --sk-btn-line: #dec6ef;
   --sk-btn-sh: 0 3px 0 #a574cb;
+
+  display: inline-block;
+  min-inline-size: 8.625rem;
+  min-block-size: 3.1875rem;
 }
 
 .agendaButton:not(:defined) {
   visibility: hidden;
+}
+
+.agendaButton::part(button) {
+  min-inline-size: inherit;
+  min-block-size: inherit;
+  white-space: nowrap;
 }
 
 .agendaButton::part(button):focus-visible {
@@ -303,6 +305,7 @@
 }
 
 .logoButton {
+  --logo-button-height: 3.5rem;
   --sk-acc: var(--vyper-purple);
   --sk-card: transparent;
   --sk-bw: 0px;
@@ -311,6 +314,7 @@
 
   display: block;
   width: 100%;
+  height: var(--logo-button-height);
   pointer-events: auto;
 }
 
@@ -325,7 +329,7 @@
 .logoButton::part(button) {
   display: grid;
   width: 100%;
-  height: 3.5rem;
+  height: var(--logo-button-height);
   place-items: center;
   padding: 0.375rem 0.5rem;
 }
@@ -403,7 +407,8 @@
   padding-block: clamp(2.5rem, 7vw, 6rem);
 }
 
-.details section {
+.facts,
+.agenda {
   border-block-start: 2px solid var(--ink);
   padding-block-start: 0.85rem;
 }
@@ -416,8 +421,7 @@
   letter-spacing: -0.04em;
 }
 
-.facts dl > div,
-.agendaList li {
+.facts dl > div {
   border-block-end: 1px solid #10131a32;
   padding-block: 0.75rem;
 }
@@ -429,37 +433,140 @@
   font-weight: 700;
 }
 
-.facts dd,
-.agendaList h3 {
+.facts dd {
   font-weight: 750;
 }
 
-.agendaList p,
-.facts dd p {
+.facts :where(dd) p,
+.eventIntro,
+.agendaNote {
   color: #525866;
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.55;
 }
 
+.eventIntro {
+  margin-block-end: 0.5rem;
+}
+
+.venueMap {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 29vw, 18rem);
+  margin-block-start: 0.9rem;
+  border: 1px solid #10131a32;
+}
+
 .agenda {
   scroll-margin-block-start: 1.5rem;
 }
 
+.agenda:focus {
+  outline: none;
+}
+
+.agenda:focus-visible h2 {
+  width: fit-content;
+  outline: 2px solid var(--vyper-purple-ink);
+  outline-offset: 4px;
+}
+
 .agendaList {
-  list-style: decimal-leading-zero outside;
-  padding-inline-start: 1.95rem;
+  --agenda-time-width: 6.5rem;
+
+  list-style: decimal outside;
+}
+
+.agendaList li {
+  position: relative;
+  border-block-end: 1px solid #10131a26;
+  padding-block: 0.9rem;
 }
 
 .agendaList li::marker {
+  color: transparent;
+}
+
+.agendaList li::before,
+.agendaList li:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: var(--agenda-time-width);
+  width: 2px;
+  content: "";
+}
+
+.agendaList li::before {
+  inset-block: 0.7rem;
+  background: #9b77b7;
+}
+
+.agendaList li:not(:last-child)::after {
+  inset-block-start: calc(100% - 0.7rem);
+  height: calc(1.4rem + 1px);
+  background: #9b77b74d;
+}
+
+.agendaEntry {
+  display: grid;
+  grid-template-columns: var(--agenda-time-width) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.agendaTime {
   color: var(--vyper-purple-ink);
   font-family: var(--font-mono), monospace;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.agendaEntry h3 {
+  font-size: 1.0625rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.agendaEntry p {
+  margin-block-start: 0.2rem;
+  color: #525866;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.onlineSchedule {
+  margin-block-start: 1.65rem;
+}
+
+.onlineSchedule h3 {
+  margin-block-end: 0.55rem;
+  font-size: 1.0625rem;
+  font-weight: 750;
+}
+
+.onlineSchedule dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+}
+
+.onlineSchedule dl > div {
+  border-block-start: 1px solid #10131a26;
+  padding-block: 0.65rem;
+}
+
+.onlineSchedule dt {
+  color: var(--vyper-purple-ink);
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
-.page a:focus-visible,
-.agenda:focus-visible {
+.onlineSchedule dd {
+  font-size: 0.9rem;
+}
+
+.page a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -469,6 +576,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .agendaList[data-entered] .agendaEntry {
+    animation: agendaEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
   .logoTiltCard {
     transform: var(--tilt-transform);
   }
@@ -482,7 +593,8 @@
   }
 
   .bust {
-    animation: bustSway 10s ease-in-out infinite;
+    will-change: transform;
+    animation: bustSway 4.25s cubic-bezier(0.32, 0, 0.26, 1) infinite alternate;
   }
 
   .laptop {
@@ -498,14 +610,25 @@
   }
 }
 
-@keyframes bustSway {
-  0%,
-  100% {
-    transform: none;
+@keyframes agendaEnter {
+  from {
+    opacity: 0.35;
+    transform: translateX(-5px);
   }
 
-  50% {
-    transform: translate(4px, -2px);
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bustSway {
+  from {
+    transform: translate3d(-1.25px, 0.75px, 0) rotate(0.06deg);
+  }
+
+  to {
+    transform: translate3d(1.25px, -1.25px, 0) rotate(-0.11deg);
   }
 }
 

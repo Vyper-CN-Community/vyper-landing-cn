@@ -3,6 +3,7 @@
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import { Popover } from 'radix-ui'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
+import { EventMap } from '@/ui/components/shared/event-map'
 
 export function EventLocation({
   name,
@@ -19,7 +20,6 @@ export function EventLocation({
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const trigger = useRef<HTMLButtonElement>(null)
   const content = useRef<HTMLDivElement>(null)
-  const mapQuery = new URLSearchParams({ id: poiId, platform: 'pc', src: 'vyper-landing-cn' })
 
   useEffect(() => () => clearTimeout(closeTimer.current), [])
 
@@ -81,11 +81,10 @@ export function EventLocation({
           </Popover.Description>
           {venueNote && <p className="text-sm text-muted-foreground">{venueNote}</p>}
         </div>
-        <iframe
-          title={`${name}地图`}
-          src={`https://www.amap.com/ssr/embed/place?${mapQuery}`}
+        <EventMap
+          name={name}
+          poiId={poiId}
           className="block h-60 w-full shrink-0 rounded-lg border border-border"
-          referrerPolicy="strict-origin-when-cross-origin"
         />
         <a
           href={`https://ditu.amap.com/place/${encodeURIComponent(poiId)}`}

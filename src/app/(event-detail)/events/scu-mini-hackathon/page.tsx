@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { scuMiniHackathon } from '@/content/events/events'
+import { EventMap } from '@/ui/components/shared/event-map'
 import { VyperLogo } from '@/ui/components/shared/vyper-logo'
 import { AgendaButton } from './agenda-button'
+import { AgendaTimeline } from './agenda-timeline'
 import architecture from './hackathon-architecture.webp'
 import bust from './hackathon-bust.webp'
 import laptop from './hackathon-laptop.webp'
@@ -21,11 +23,36 @@ export const metadata: Metadata = {
 }
 
 const agenda = [
-  { title: '签到', description: '领取活动指引' },
-  { title: '线上赛介绍', description: '赛道、赛制和赛程' },
-  { title: '合约实操', description: '编写并部署 Vyper 合约' },
-  { title: '选题与组队', description: '2 ~ 4 人一队，现场报名' },
-  { title: 'Demo 展示', description: '各组展示，嘉宾点评' },
+  { minutes: '0–10', title: '签到与破冰', description: '领取上手指引，按编程基础预分组。' },
+  {
+    minutes: '10–30',
+    title: '开场与线上赛发布',
+    description: 'Vyper 嘉宾连线，介绍赛道、赛制、奖励和赛程。',
+  },
+  {
+    minutes: '30–100',
+    title: 'Vyper 上手带练',
+    description: '编写并部署一个合约，了解如何提交作品。',
+  },
+  { minutes: '100–120', title: '选题组队', description: '每队 2–4 人，选赛道并报名线上赛。' },
+  {
+    minutes: '120–140',
+    title: '开发冲刺（可选）',
+    description: '把合约扩展成作品雏形，线上导师答疑。',
+  },
+  {
+    minutes: '140–160',
+    title: 'Demo 展示',
+    description: '每队展示 3 分钟，嘉宾点评并评选最佳 Demo。',
+  },
+  { minutes: '165–180', title: '收尾与启动', description: '线上赛正式启动，现场发放奖励并合影。' },
+]
+
+const onlineSchedule = [
+  { when: '线下场前 14 天', title: '开放报名' },
+  { when: '线下场当天', title: '线上赛启动' },
+  { when: '线下场后 14 天', title: '作品提交截止' },
+  { when: '线下场后 21 天', title: '公布结果' },
 ]
 
 function EventLogos({ className }: { className: string }) {
@@ -71,7 +98,7 @@ export default function ScuMiniHackathonPage() {
   const titleBreak = title.lastIndexOf(' ')
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-scroll-behavior="auto">
       <script src="/sakuga-vfx/button.js" async />
       <section className={styles.poster} aria-labelledby="hackathon-title">
         <div className={styles.posterScene}>
@@ -131,10 +158,17 @@ export default function ScuMiniHackathonPage() {
       <div className={styles.details}>
         <section className={styles.facts}>
           <h2>活动信息</h2>
+          <p className={styles.eventIntro}>
+            线上黑客松的校园预热场。现场学习 Vyper、组队并报名线上赛。
+          </p>
           <dl>
             <div>
               <dt>形式</dt>
               <dd>{format}，约 3 小时</dd>
+            </div>
+            <div>
+              <dt>参会准备</dt>
+              <dd>自带电脑，提前装好开发环境。</dd>
             </div>
             <div>
               <dt>地点</dt>
@@ -142,30 +176,28 @@ export default function ScuMiniHackathonPage() {
                 {location.name}
                 <p>{location.address}</p>
                 <p>{location.venueNote}</p>
-                <a
-                  href={`https://ditu.amap.com/place/${encodeURIComponent(location.poiId)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.mapLink}
-                >
-                  在高德地图中打开
-                  <ArrowUpRight aria-hidden="true" size={16} />
-                </a>
+                <EventMap name={location.name} poiId={location.poiId} className={styles.venueMap} />
               </dd>
             </div>
           </dl>
         </section>
 
         <section id="agenda" className={styles.agenda} aria-labelledby="agenda-title" tabIndex={-1}>
-          <h2 id="agenda-title">拟定流程</h2>
-          <ol className={styles.agendaList}>
-            {agenda.map(item => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 id="agenda-title">活动流程</h2>
+          <p className={styles.agendaNote}>以下为拟定流程，从开场时刻计时。</p>
+          <AgendaTimeline entries={agenda} />
+
+          <div className={styles.onlineSchedule}>
+            <h3>线上赛程</h3>
+            <dl>
+              {onlineSchedule.map(item => (
+                <div key={item.when}>
+                  <dt>{item.when}</dt>
+                  <dd>{item.title}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
       </div>
     </div>
