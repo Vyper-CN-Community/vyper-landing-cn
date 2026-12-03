@@ -9,6 +9,7 @@
   min-height: 100svh;
   background: var(--paper);
   color: var(--ink);
+  font-family: var(--font-sans);
 }
 
 .page::selection,
@@ -34,6 +35,15 @@
   inset: 0;
   container-type: size;
   pointer-events: none;
+}
+
+.posterScene::after {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: clamp(12rem, 43%, 28rem);
+  backdrop-filter: blur(16px);
+  mask-image: linear-gradient(transparent, black 80%);
+  content: "";
 }
 
 .sceneCanvas {
@@ -228,9 +238,9 @@
   align-items: baseline;
   gap: 0.05em 0.18em;
   font-size: clamp(4rem, 9.75vw, 9rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 0.98;
-  letter-spacing: -0.075em;
+  letter-spacing: normal;
   text-shadow: 0 0.025em 0.14em #10071980;
 }
 
@@ -436,9 +446,9 @@
 .details h2 {
   margin-block-end: 1rem;
   font-size: clamp(1.65rem, 3vw, 2.5rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: normal;
 }
 
 .facts dl > div {
@@ -482,6 +492,7 @@
   padding-inline: clamp(1rem, 2.5vw, 1.75rem);
   padding-block-end: 0.85rem;
   background: color-mix(in srgb, var(--vyper-purple) 11%, var(--paper));
+  font-weight: 400;
 }
 
 .agenda:focus {
@@ -531,7 +542,6 @@
 
 .agendaTime {
   color: var(--vyper-purple-ink);
-  font-family: var(--font-mono), monospace;
   font-size: 0.8125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -539,7 +549,7 @@
 
 .agendaEntry h3 {
   font-size: 1.0625rem;
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -557,7 +567,7 @@
 .onlineSchedule h3 {
   margin-block-end: 0.55rem;
   font-size: 1.0625rem;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .onlineSchedule dl {
@@ -774,6 +784,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .masthead > *,
+  .posterTitle,
+  .posterFooter > * {
+    animation: posterCopyEnter 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .posterTitle {
+    animation-delay: 60ms;
+  }
+
+  .posterFooter > * {
+    animation-delay: 120ms;
+  }
+
   .eventFooterQrPopup[data-state="open"] .eventFooterQr {
     animation: footerQrEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
@@ -805,6 +829,13 @@
 
   .interfaceWindows::after {
     animation: windowFloat 7.5s ease-in-out infinite;
+  }
+}
+
+@keyframes posterCopyEnter {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
   }
 }
 
