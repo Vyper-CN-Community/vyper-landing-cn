@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { scuMiniHackathon } from '@/content/events/events'
+import { scuBlockchainClubName, scuMiniHackathon } from '@/content/events/events'
 import { EventMap } from '@/ui/components/shared/event-map'
 import { VyperLogo } from '@/ui/components/shared/vyper-logo'
 import { AgendaButton } from './agenda-button'
 import { AgendaTimeline } from './agenda-timeline'
+import { EventArtwork } from './event-artwork'
 import { EventFooter } from './event-footer'
 import architecture from './hackathon-architecture.webp'
 import bust from './hackathon-bust.webp'
@@ -71,8 +72,8 @@ function EventLogos({ className }: { className: string }) {
       </li>
       <li>
         <div className={styles.logoBadge}>
-          <LogoButton name="四川大学区块链协会">
-            <Image src={scuBlockchainLogo} alt="" className={styles.scuMark} sizes="144px" />
+          <LogoButton name={scuBlockchainClubName}>
+            <Image src={scuBlockchainLogo} alt="" className={styles.scuMark} sizes="152px" />
           </LogoButton>
         </div>
       </li>
@@ -95,7 +96,7 @@ function EventLogos({ className }: { className: string }) {
 }
 
 export default function ScuMiniHackathonPage() {
-  const { title, organizer, dateLabel, format, location } = scuMiniHackathon
+  const { title, organizer, format, sessions } = scuMiniHackathon
   const titleBreak = title.lastIndexOf(' ')
 
   return (
@@ -104,9 +105,8 @@ export default function ScuMiniHackathonPage() {
       <section className={styles.poster} aria-labelledby="hackathon-title">
         <div className={styles.posterScene}>
           <div className={styles.sceneCanvas}>
-            <Image
+            <EventArtwork
               src={architecture}
-              alt=""
               fill
               className={styles.architecture}
               sizes="max(100vw, 150svh)"
@@ -114,13 +114,12 @@ export default function ScuMiniHackathonPage() {
             />
             <EventLogos className={styles.logoOrbit} />
             <div className={styles.bust}>
-              <Image src={bust} alt="" fill sizes="max(49vw, 74svh)" loading="eager" />
+              <EventArtwork src={bust} fill sizes="max(49vw, 74svh)" loading="eager" />
             </div>
             <span className={styles.interfaceWindows} />
             <div className={styles.laptop}>
-              <Image
+              <EventArtwork
                 src={laptop}
-                alt=""
                 fill
                 sizes="(max-width: 42rem) 53svh, max(44vw, 66svh)"
                 loading="eager"
@@ -143,8 +142,12 @@ export default function ScuMiniHackathonPage() {
             </h1>
             <div className={styles.posterFooter}>
               <p className={styles.posterInfo}>
-                <span>{location.name}</span>
-                <span>{dateLabel}</span>
+                {sessions.map(({ date, dateLabel, school }) => (
+                  <time key={date} dateTime={date}>
+                    {dateLabel}
+                    {school}
+                  </time>
+                ))}
               </p>
               <AgendaButton />
             </div>
@@ -171,15 +174,23 @@ export default function ScuMiniHackathonPage() {
               <dt>参会准备</dt>
               <dd>自带电脑，提前装好开发环境。</dd>
             </div>
-            <div>
-              <dt>地点</dt>
-              <dd>
-                {location.name}
-                <p>{location.address}</p>
-                <p>{location.venueNote}</p>
-                <EventMap name={location.name} poiId={location.poiId} className={styles.venueMap} />
-              </dd>
-            </div>
+            {sessions.map(({ date, dateLabel, location }) => (
+              <div key={date} className={styles.venue}>
+                <dt>
+                  <time dateTime={date}>{dateLabel}</time>
+                </dt>
+                <dd>
+                  {location.name}
+                  <p>{location.address}</p>
+                  <p>{location.venueNote}</p>
+                  <EventMap
+                    name={location.name}
+                    poiId={location.poiId}
+                    className={styles.venueMap}
+                  />
+                </dd>
+              </div>
+            ))}
           </dl>
         </section>
 

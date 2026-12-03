@@ -4,6 +4,7 @@
   --vyper-purple: #9f4cf2;
   --vyper-purple-ink: #64249e;
   --gutter: clamp(1.125rem, 5vw, 5rem);
+  --logo-card-width: 10.75rem;
 
   min-height: 100svh;
   background: var(--paper);
@@ -152,8 +153,7 @@
 
 .logoList,
 .posterFrame,
-.details,
-.eventFooterInner {
+.details {
   width: min(100% - var(--gutter) * 2, 87rem);
   margin-inline: auto;
 }
@@ -187,6 +187,17 @@
   padding-block: 0.6rem;
   font-size: 0.875rem;
   font-weight: 700;
+}
+
+.masthead p {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+  font-size: clamp(0.875rem, 1.7vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: end;
+  text-shadow: 0 1px 0.4rem #100719;
 }
 
 .backLink {
@@ -234,16 +245,15 @@
   font-weight: 650;
 }
 
-.posterInfo span + span {
-  border-inline-start: 1px solid #fafaf66b;
-  padding-inline-start: 0.8rem;
+.posterInfo time {
+  white-space: nowrap;
 }
 
 .agendaButton {
   --sk-card: #fff;
   --sk-ink: #160b24;
   --sk-acc: var(--vyper-purple);
-  --sk-r: 0.375rem;
+  --sk-r: 0px;
   --sk-bw: 1px;
   --sk-btn-line: #dec6ef;
   --sk-btn-sh: 0 3px 0 #a574cb;
@@ -274,49 +284,36 @@
 
 .logoList {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 10.75rem));
+  grid-template-columns: repeat(4, minmax(0, var(--logo-card-width)));
   justify-content: center;
   gap: 0.625rem;
   padding-block: 1rem 1.25rem;
 }
 
 .logoBadge {
-  width: min(100%, 10.75rem);
+  width: 100%;
 }
 
-.logoTilt {
+.logoCard {
   position: relative;
-  perspective: 800px;
+  isolation: isolate;
+  border: 1px solid #c7a6e280;
+  background: #170c24;
+  box-shadow: 0 8px 18px -4px rgb(15 9 24 / 0.34);
   pointer-events: auto;
 }
 
-.logoTilt:has(.logoButton[data-keyboard-focus]) {
+.logoCard:has(.logoButton[data-keyboard-focus]) {
   outline: 2px solid #e3cbff;
   outline-offset: 4px;
 }
 
-.logoTiltCard {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid #e9d9ffa6;
-  border-block-start: 3px solid #cba7f4;
-  background: #160b24eb;
-  box-shadow: var(--tilt-shadow);
-}
-
-.logoTiltSheen {
-  position: absolute;
-  inset: 0;
-  display: none;
-  pointer-events: none;
-}
-
 .logoButton {
-  --logo-button-height: 3.5rem;
+  --logo-button-height: 4rem;
   --sk-acc: var(--vyper-purple);
   --sk-card: transparent;
   --sk-bw: 0px;
+  --sk-r: 0;
   --sk-alt-line: transparent;
   --sk-alt-sh: none;
 
@@ -338,8 +335,9 @@
   display: grid;
   width: 100%;
   height: var(--logo-button-height);
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  padding: 0.375rem 0.5rem;
+  padding: 0.25rem 0.5rem;
 }
 
 .logoButton::part(button):focus-visible {
@@ -389,7 +387,6 @@
 .scuMark {
   width: min(100%, 8.75rem);
   height: auto;
-  filter: grayscale(1) contrast(1.3) brightness(1.3);
 }
 
 .cuitMark {
@@ -402,15 +399,30 @@
   height: auto;
 }
 
-.cuitMark,
-.oxweMark {
-  filter: grayscale(1) invert(1);
+.logoButton .vyperWordmark {
+  font-size: 1.625rem;
+}
+
+.logoButton .vyperMark {
+  width: 1.5rem;
+}
+
+.logoButton .scuMark {
+  width: min(100%, 9.5rem);
+  filter: contrast(1.16) brightness(1.16);
+}
+
+.logoButton .cuitMark {
+  width: 3.375rem;
+}
+
+.logoButton :is(.cuitMark, .oxweMark) {
+  filter: contrast(0.64) brightness(2) saturate(1.2);
 }
 
 .details {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: start;
   gap: clamp(2.25rem, 6vw, 6rem);
   padding-block: clamp(2.5rem, 7vw, 6rem);
 }
@@ -430,7 +442,6 @@
 }
 
 .facts dl > div {
-  border-block-end: 1px solid #10131a32;
   padding-block: 0.75rem;
 }
 
@@ -468,6 +479,9 @@
 
 .agenda {
   scroll-margin-block-start: 1.5rem;
+  padding-inline: clamp(1rem, 2.5vw, 1.75rem);
+  padding-block-end: 0.85rem;
+  background: color-mix(in srgb, var(--vyper-purple) 11%, var(--paper));
 }
 
 .agenda:focus {
@@ -482,7 +496,6 @@
 
 .agendaList li {
   position: relative;
-  border-block-end: 1px solid #10131a26;
   padding-block: 0.9rem;
 }
 
@@ -505,7 +518,7 @@
 
 .agendaList li:not(:last-child)::after {
   inset-block-start: calc(100% - 0.7rem);
-  height: calc(1.4rem + 1px);
+  height: 1.4rem;
   background: #9b77b74d;
 }
 
@@ -554,7 +567,6 @@
 }
 
 .onlineSchedule dl > div {
-  border-block-start: 1px solid #10131a26;
   padding-block: 0.65rem;
 }
 
@@ -568,6 +580,41 @@
   font-size: 0.9rem;
 }
 
+@media (width > 42rem) {
+  .facts,
+  .facts dl,
+  .venue,
+  .venue dd,
+  .agenda,
+  .agendaList {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .facts dl,
+  .venue,
+  .venue dd,
+  .venueMap,
+  .agendaList,
+  .agendaList li {
+    flex-grow: 1;
+  }
+
+  .facts dl > .venue:last-child {
+    padding-block-end: 0;
+  }
+
+  .venueMap {
+    height: 0;
+    min-height: clamp(10rem, 17vw, 14rem);
+  }
+
+  .agendaList li {
+    display: grid;
+    align-content: center;
+  }
+}
+
 .eventFooter {
   position: relative;
   isolation: isolate;
@@ -579,7 +626,10 @@
 .eventFooterArtwork {
   z-index: -2;
   object-fit: cover;
-  object-position: center 72%;
+  object-position: center 64%;
+  filter: blur(1px);
+  clip-path: inset(0);
+  pointer-events: none;
 }
 
 .eventFooter::before {
@@ -591,53 +641,57 @@
 }
 
 .eventFooterInner {
-  max-width: 64rem;
+  width: min(100% - var(--gutter) * 2, clamp(34rem, 60vw, 52rem));
+  margin-inline: auto;
   padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
 .eventSocialGroups {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.25rem, 1.5vw, 1.5rem);
+  text-align: center;
 }
 
-.eventSocialGroup h2 {
-  font-size: 1rem;
+.eventSocialTitle {
+  display: grid;
+  min-height: 2.5rem;
+  margin-block-end: 0.55rem;
+  place-items: center;
+  font-size: clamp(0.9375rem, 2.2vw, 1.375rem);
   font-weight: 750;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .eventSocialLinks {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1rem;
+  justify-content: center;
+  gap: 0.125rem;
 }
 
 .eventSocialLink {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
+  display: grid;
+  width: clamp(2rem, 3.25vw, 2.75rem);
+  aspect-ratio: 1;
+  place-items: center;
   color: #e9d9ff;
-  font-size: 0.875rem;
-  font-weight: 650;
   cursor: pointer;
 }
 
-.eventSocialLink:hover {
-  color: #fafaf6;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.eventSocialLink svg {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
-.eventFooterWechat {
-  position: relative;
+.eventSocialLink .eventSocialIconLarge {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
-.eventFooterWechat summary {
-  list-style: none;
-}
-
-.eventFooterWechat summary::-webkit-details-marker {
-  display: none;
+.eventSocialLink:is(:hover, :focus-visible, [data-state="open"]) svg {
+  color: var(--event-social-hover);
 }
 
 .eventSocialLink:focus-visible {
@@ -645,16 +699,30 @@
   outline-offset: 4px;
 }
 
+.eventFooterQrPopup {
+  --qr-gap: 0.375rem;
+  --qr-enter-y: 0.25rem;
+
+  width: 15rem;
+  max-width: var(--radix-popover-content-available-width);
+  padding-block-end: var(--qr-gap);
+}
+
+.eventFooterQrPopup[data-side="bottom"] {
+  --qr-enter-y: -0.25rem;
+
+  padding-block: var(--qr-gap) 0;
+}
+
+.eventFooterQrPopup[data-state="closed"] {
+  pointer-events: none;
+}
+
 .eventFooterQr {
-  position: absolute;
-  z-index: 1;
-  inset-block-end: calc(100% + 0.45rem);
-  inset-inline-start: 0;
-  width: 10rem;
+  width: 100%;
   height: auto;
-  border: 1px solid #cba7f4;
-  padding: 0.45rem;
-  background: #fff;
+  max-height: calc(var(--radix-popover-content-available-height) - var(--qr-gap));
+  object-fit: contain;
 }
 
 .page a:focus-visible {
@@ -672,17 +740,50 @@
   outline-offset: 4px;
 }
 
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .artwork {
+    --artwork-start: none;
+  }
+
+  .artwork:not([data-loaded]) {
+    opacity: 0;
+  }
+
+  .artwork[data-loaded] {
+    animation: artworkReveal 640ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .bust .artwork {
+    --artwork-start: 0 8px;
+
+    animation-delay: 70ms;
+  }
+
+  .laptop .artwork {
+    --artwork-start: 0 10px;
+
+    animation-delay: 130ms;
+  }
+}
+
+@keyframes artworkReveal {
+  from {
+    opacity: 0;
+    translate: var(--artwork-start);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .eventFooterQrPopup[data-state="open"] .eventFooterQr {
+    animation: footerQrEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .eventFooterQrPopup[data-state="closed"] {
+    animation: footerQrExit 120ms ease-out;
+  }
+
   .agendaList[data-entered] .agendaEntry {
     animation: agendaEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-
-  .logoTiltCard {
-    transform: var(--tilt-transform);
-  }
-
-  .logoTiltSheen {
-    display: block;
   }
 
   .logoImpact {
@@ -704,6 +805,19 @@
 
   .interfaceWindows::after {
     animation: windowFloat 7.5s ease-in-out infinite;
+  }
+}
+
+@keyframes footerQrEnter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--qr-enter-y));
+  }
+}
+
+@keyframes footerQrExit {
+  to {
+    opacity: 0;
   }
 }
 
@@ -827,12 +941,13 @@
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 50%;
+    width: min(100%, var(--logo-card-width));
     translate: -50% -50%;
     scale: 1 2;
     animation-direction: reverse;
   }
 
-  .logoOrbit:has(.logoTilt:hover) :is(li, .logoBadge) {
+  .logoOrbit:has(.logoCard:hover) :is(li, .logoBadge) {
     animation-play-state: paused;
   }
 
@@ -880,7 +995,7 @@
 
 @media (width <= 52rem) {
   .logoList {
-    grid-template-columns: repeat(2, minmax(0, 10.75rem));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -914,22 +1029,5 @@
 
   .details {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .eventFooterArtwork {
-    object-position: left center;
-  }
-
-  .eventFooter::before {
-    background: linear-gradient(90deg, #130b1bd9, #130b1b8c);
-  }
-
-  .eventSocialGroups {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .eventSocialGroup + .eventSocialGroup {
-    border-block-start: 1px solid #e9d9ff3d;
-    padding-block-start: 0.6rem;
   }
 }
