@@ -1,19 +1,21 @@
 'use client'
 
-import { ArrowUpRight, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { Popover } from 'radix-ui'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
-import { EventMap } from '@/ui/components/shared/event-map'
+import { EventMap, EventMapLinks } from '@/ui/components/shared/event-map'
 
 export function EventLocation({
   name,
   address,
-  poiId,
+  coordinates,
+  amapUrl,
   venueNote,
 }: {
   name: string
   address: string
-  poiId: string
+  coordinates: { latitude: number; longitude: number }
+  amapUrl: string
   venueNote?: string
 }) {
   const [openMode, setOpenMode] = useState<'hover' | 'focus' | 'click' | null>(null)
@@ -83,18 +85,10 @@ export function EventLocation({
         </div>
         <EventMap
           name={name}
-          poiId={poiId}
+          coordinates={coordinates}
           className="block h-60 w-full shrink-0 rounded-lg border border-border"
         />
-        <a
-          href={`https://ditu.amap.com/place/${encodeURIComponent(poiId)}`}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex w-fit items-center gap-1 rounded-sm text-sm underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          在高德地图中打开
-          <ArrowUpRight aria-hidden="true" className="size-4" />
-        </a>
+        <EventMapLinks name={name} address={address} coordinates={coordinates} amapUrl={amapUrl} />
       </Popover.Content>
     </Popover.Root>
   )

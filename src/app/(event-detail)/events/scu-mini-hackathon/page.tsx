@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { scuBlockchainClubName, scuMiniHackathon } from '@/content/events/events'
-import { EventMap } from '@/ui/components/shared/event-map'
+import { EventMap, EventMapLinks } from '@/ui/components/shared/event-map'
 import { VyperLogo } from '@/ui/components/shared/vyper-logo'
 import { AgendaButton } from './agenda-button'
 import { AgendaTimeline } from './agenda-timeline'
@@ -185,9 +185,17 @@ export default function ScuMiniHackathonPage() {
                   <p>{location.venueNote}</p>
                   <EventMap
                     name={location.name}
-                    poiId={location.poiId}
+                    coordinates={location.coordinates}
                     className={styles.venueMap}
                   />
+                  <div className="mt-2">
+                    <EventMapLinks
+                      name={location.name}
+                      address={location.address}
+                      coordinates={location.coordinates}
+                      amapUrl={location.amapUrl}
+                    />
+                  </div>
                 </dd>
               </div>
             ))}

@@ -3,7 +3,8 @@ export const scuBlockchainClubName = '四川大学网安协会 区块链club'
 const scuLocation = {
   name: '四川大学江安校区',
   address: '成都市双流区西航港街道川大路二段 2 号',
-  poiId: 'B0FFF4NFLF',
+  coordinates: { latitude: 30.56024, longitude: 103.99889 },
+  amapUrl: 'https://ditu.amap.com/place/B0FFF4NFLF',
   venueNote: '拟在校内多功能厅或报告厅举办，具体厅址待确认。',
 }
 
@@ -16,7 +17,8 @@ const sessions = [
     location: {
       name: '成都信息工程大学航空港校区',
       address: '成都市双流区西南航空港经济开发区学府路一段 24 号',
-      poiId: 'B001C0650L',
+      coordinates: { latitude: 30.58431, longitude: 103.98628 },
+      amapUrl: 'https://ditu.amap.com/place/B001C0650L',
       venueNote: '活动校区及具体场地以活动通知为准。',
     },
   },
